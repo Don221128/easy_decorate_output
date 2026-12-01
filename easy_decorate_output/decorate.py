@@ -10,7 +10,7 @@ theme_only_decorate=None
 theme_decorate=None
 theme_box_size=None
 theme_end="\n"
-class edo:
+class Edo:
     def __init__(self):
         global theme_color
         global theme_only_decorate
@@ -136,6 +136,8 @@ class edo:
                 decorate=self.theme_decorate
             if only_decorate==None:
                 only_decorate=self.theme_only_decorate
+            if end==None:
+                end=self.theme_end
             if color==None:
                 color=self.theme_color
             lines=text.split("\n")
@@ -161,7 +163,7 @@ class edo:
             print(f"Error!{e}")
         except Exception as e:
             print(f"Error!{e}")
-class es:
+class Es:
     def __init__(self):
         self.setting_json={}
     def parse_val(self,raw_val):
@@ -195,3 +197,35 @@ class es:
             return json.dumps(self.setting_json,indent=4,ensure_ascii=False)
         except Exception as e:
             print(f"Error!{e}")
+class Ef:
+    def white_file(file_name=None,text=None,writeline=None,encoding="utf-8"):
+        try:
+            if writeline==None:
+                with open(f"{file_name}","w",encoding=f"{encoding}")as f:
+                    f.write(str(text))
+            elif writeline!=None:
+                with open(f"{file_name}","r",encoding=f"{encoding}")as f:
+                    lines=f.readlines()
+                    if writeline>=0 and writeline<len(lines):
+                        lines[writeline]=str(text)+"\n"
+                        with open(f"{file_name}","w",encoding=encoding)as f:
+                            f.writelines(lines)
+                            return lines
+            else:
+                return
+        except Exception as e:
+            print(f"Error{e}")
+    def read_file(file_name=None,readline=None,encoding="utf-8"):
+        try:
+            if readline==None:
+                with open(f"{file_name}","r",encoding=encoding)as f:
+                    result=f.read()
+                    return result
+            elif readline!=None:
+                with open(f"{file_name}","r",encoding=encoding)as f:
+                    result=f.readline(readline)
+                return result
+            else:
+                return
+        except Exception as e:
+            print(f"Error{e}")

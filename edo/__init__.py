@@ -1,3 +1,3 @@
 # -*- coding: ascii -*-
-from easy_decorate_output.decorate import edo,es
-__all__=["edo","es"]
+from easy_decorate_output.decorate import edo,es,ef
+__all__=["edo","es","ef"]

@@ -1,14 +1,15 @@
 # easy_decorate_output(edo)
 python 3.15+
 
-This version add `keyboard_input` and class `es`.
+This version add  class `ef`.
 
 eg:
 
 ```python
-from edo import edo,es
+from edo import edo,es,ef
 edo=edo()
 es=es()
+ef=ef()
 edo.set_theme(decorate="*",only_decorate="start",color="green")
 edo.decorate_print("Hello!Edo.")
 user_name=edo.decorate_input("Enter your name:",decorate="|")
@@ -20,4 +21,6 @@ es.setting(
     text="This is text."
     """
 )
+ef.white_file("test 1","Hello")
+ef.read_file("test 1")
 ```
